@@ -46,7 +46,7 @@ footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:
 <div class="drop" id="drop"><strong>Tap to upload a photo</strong><br><small>JPG, PNG or WebP · one adult</small><img id="thumb" alt="Your uploaded photo" hidden style="margin:14px auto 0;max-width:180px;max-height:240px;border-radius:12px;object-fit:cover"><input type="file" id="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden></div>
 <div class="variants" id="variants"><button class="on" data-v="you">Just me</button></div>
 <label><input type="checkbox" id="consent"><span>I own this photo or have permission. The person is 18+, not a public figure, and I won't use it for sexual or intimate content.</span></label>
-<div class="nextstep" id="nextstep"><h3 style="font-weight:400;font-size:18px">2 · Make your video</h3><p id="flowNote">Add a photo, tap Just me, tick the box — then this button takes you to checkout.</p><button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button><button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button></div></div>
+<div class="nextstep" id="nextstep"><h3 style="font-weight:400;font-size:18px">2 · Make your video</h3><p id="flowNote">Add a photo, tap Just me, tick the box — then this button takes you to checkout.</p><input type="email" id="email" placeholder="Email for delivery" autocomplete="email" style="width:100%;padding:13px 16px;margin-top:12px;border:1px solid #cbbfa5;border-radius:999px;font-family:inherit;font-size:15px;background:#fff;color:#191612"><button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button><button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button></div></div>
 <div><div class="compare" aria-label="Drag to compare your photo with the AI video">
         <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
         <div class="before"><img src="before.jpg" alt="Original photo"></div>
@@ -116,11 +116,29 @@ document.getElementById('variants').addEventListener('click',e=>{if(e.target.tag
 consent.addEventListener('change',updateFlow);
 document.getElementById('try').onclick=e=>{e.preventDefault();drop.scrollIntoView({behavior:'smooth',block:'center'})};
 const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
-document.querySelectorAll('[data-checkout]').forEach(a=>a.onclick=e=>{e.preventDefault();
-if(!file.files[0]){note.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return}
-if(!document.getElementById('consent').checked){note.textContent='Please tick the consent box.';return}
-location.href=CHECKOUT[a.dataset.checkout]+'&success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html')});
-function goCheckout(kind){if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return}if(!consent.checked){flowNote.textContent='Tick the consent box first.';return}makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Taking you to secure checkout…';location.href=CHECKOUT[kind]+'&success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html')}
+document.querySelectorAll('[data-checkout]').forEach(a=>a.onclick=e=>{e.preventDefault();goCheckout(a.dataset.checkout)});
+const API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://127.0.0.1:8787':'https://blinkfrontrow-api.seancashdaddy.workers.dev';
+  async function goCheckout(kind){
+    if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(!consent.checked){flowNote.textContent='Tick the consent box first.';consent.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    const email=document.getElementById('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is delivered there and on the next page.';document.getElementById('email').focus();return;}
+    makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Uploading your photo…';
+    try{
+      const fd=new FormData();
+      fd.append('photo',file.files[0]);fd.append('email',email);fd.append('consent','yes');
+      fd.append('template','handshake');fd.append('plan',kind);
+      fd.append('variant',typeof variant!=='undefined'?variant:'you');
+      const r=await fetch(API+'/upload',{method:'POST',body:fd});
+      const j=await r.json().catch(()=>null);
+      if(!r.ok||!j||!j.checkoutUrl)throw new Error((j&&j.error)||('upload_'+r.status));
+      flowNote.textContent='Photo received. Taking you to secure checkout…';
+      location.href=j.checkoutUrl;
+    }catch(e){
+      flowNote.textContent='Upload did not go through — please check your connection and tap again. You have not been charged.';
+      makeBtn.disabled=false;crewBtn.disabled=false;
+    }
+  }
 makeBtn.addEventListener('click',()=>goCheckout('single'));crewBtn.addEventListener('click',()=>goCheckout('crew'));updateFlow();
 </script>
 <script>
