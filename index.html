@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fashion Show Front Row AI — Put Yourself (or Your Pet) in the Front Row</title>
-<meta name="description" content="Upload one photo and get a 9-second vertical video: seated front row at a fashion show, camera pushes in, you turn and wink. Pay only if you love it.">
+<meta name="description" content="Upload one photo and get a 9-second vertical video: seated front row at a fashion show, camera pushes in, you turn and wink. Free preview frame first, pay only if you love it.">
 <style>
   :root{--ivory:#f6f1e7;--ink:#191612;--gold:#c9a86a;--muted:#6f675a;--card:#fffdf8;--line:#e3d9c6}
   *{box-sizing:border-box;margin:0}
@@ -42,7 +42,7 @@
   .you .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d8c9a8;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px}
   .phone video{width:100%;height:100%;object-fit:cover;display:block}
   .caption{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#f6f1e7;font-size:12px;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 8px #000}
-  .sample-note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+  .preview-note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
   section{padding:52px 0;border-top:1px solid var(--line)}
   h2.sec{font-size:32px;font-weight:400;text-align:center;margin-bottom:8px}
   .sec-sub{text-align:center;color:var(--muted);margin-bottom:32px}
@@ -77,7 +77,7 @@
   <div class="hero">
     <div class="kicker">Fashion Show Front Row</div>
     <h1>Front row. Camera finds you.<br><em>You wink.</em></h1>
-    <p class="sub">Upload one photo — of you, or your cat — and get a 9-second vertical video seated front row at a fashion show. Pay only if you love it.</p>
+    <p class="sub">Upload one photo — of you, or your cat — and get a 9-second vertical video seated front row at a fashion show. See your free preview frame first. Pay only if you love it.</p>
   </div>
 
   <div class="stage">
@@ -86,8 +86,9 @@
       <p>A clear half-body photo works best. Your photo is only used to make your video and is deleted after delivery.</p>
       <div class="drop" id="drop">
         <strong>Tap to upload a photo</strong>
-        <span>JPG or PNG · one person or one pet</span>
-        <input type="file" id="file" accept="image/*" hidden>
+        <span>JPG, PNG or WebP · one person or one pet</span>
+        <img id="thumb" alt="Your uploaded photo" hidden style="margin:14px auto 0;max-width:180px;max-height:240px;border-radius:12px;object-fit:cover">
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden>
       </div>
       <div class="variants" id="variants">
         <button class="on" data-v="you">Just me</button>
@@ -100,7 +101,7 @@
       <div class="phone">
         <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
       </div>
-      <p class="sample-note" id="note">Sample video — tap for sound. Yours adds your face: the slow push-in, the turn, and the wink.</p>
+      <p class="preview-note" id="note">Sample video — tap for sound. Yours adds your face: the slow push-in, the turn, and the wink.</p>
     </div>
   </div>
 
@@ -108,7 +109,7 @@
     <h2 class="sec">How it works</h2>
     <p class="sec-sub">No app, no editing, no CapCut template hunting.</p>
     <div class="grid3">
-      <div class="card"><div class="n">STEP 01</div><h3>Upload your photo</h3><p>We place you in the front-row seat before you pay a cent.</p></div>
+      <div class="card"><div class="n">STEP 01</div><h3>Upload &amp; preview free</h3><p>We place you in the front-row seat and show you the opening frame before you pay a cent.</p></div>
       <div class="card"><div class="n">STEP 02</div><h3>We film your moment</h3><p>The camera glides down the runway, finds you in the front row, and you turn to lens with a wink. Runway music included.</p></div>
       <div class="card"><div class="n">STEP 03</div><h3>Post it everywhere</h3><p>A 9-second vertical MP4 sized for TikTok, Reels and Shorts, delivered to your email, usually within minutes.</p></div>
     </div>
@@ -118,7 +119,7 @@
     <h2 class="sec">Pricing</h2>
     <p class="sec-sub">One-time payment. No subscription, no credits that expire.</p>
     <div class="grid3">
-      <div class="card"><h3>Opening Frame</h3><div class="price">$0</div><ul><li>Front-row opening frame</li><li>See yourself in the seat</li><li>No card required</li></ul><a class="cta ghost" href="#top" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'});return false;">Try it free</a></div>
+      <div class="card"><h3>Preview</h3><div class="price">$0</div><ul><li>Front-row opening frame</li><li>See yourself in the seat</li><li>No card required</li></ul><a class="cta ghost" href="#top" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'});return false;">Try the preview</a></div>
       <div class="card pop"><h3>Front Row Video</h3><div class="price">$12.99 <small>/ video</small></div><ul><li>9-second vertical video</li><li>Push-in, turn &amp; wink</li><li>Runway music included</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#pricing" data-checkout>Make my video</a></div>
       <div class="card"><h3>Bring Your Crew</h3><div class="price">$24.99 <small>/ 3 videos</small></div><ul><li>Three videos — you, your pet, a friend</li><li>Same quality</li><li>Best for posting as a series</li></ul><a class="cta ghost" href="#pricing" data-checkout>Make three</a></div>
     </div>
@@ -129,7 +130,7 @@
     <p class="sec-sub">&nbsp;</p>
     <details><summary>Can I do my cat or dog?</summary><p>Yes — the pet version is our favourite. A clear photo of your pet sitting or facing the camera works best; they get the same front-row seat and camera moment.</p></details>
     <details><summary>What photo should I use?</summary><p>One person (or one pet), face clearly visible, decent light, half-body if you have it. Sunglasses and heavy filters make the wink harder to film.</p></details>
-    <details><summary>How long does it take?</summary><p>The opening frame is instant. After checkout, most videos are delivered by email within a few minutes; at busy times it can take up to an hour.</p></details>
+    <details><summary>How long does it take?</summary><p>The preview frame is instant. After checkout, most videos are delivered by email within a few minutes; at busy times it can take up to an hour.</p></details>
     <details><summary>What if it doesn't look like me?</summary><p>Every paid video includes one free re-make. If the re-make still misses, email us within 7 days for a refund — see the refund policy below.</p></details>
     <details><summary>Can I use someone else's photo?</summary><p>Only with their permission, and they must be 18 or older. We don't make videos of public figures or anyone without consent.</p></details>
   </section>
@@ -139,9 +140,9 @@
     <p><a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/aup.html">Acceptable Use Policy</a> · <a href="#pricing">Pricing</a></p><h4>Terms of service</h4>
     <p>Front Row AI creates a short AI-generated video from a photo you upload. By uploading, you confirm you own the photo or have permission from every identifiable adult in it. You receive a personal, non-exclusive licence to post your delivered video on your own social accounts. The service is provided as-is; generation results vary with photo quality. Do not upload photos of minors, public figures without consent, or content that infringes anyone's rights — such orders will be refused and refunded.</p>
     <h4>Privacy</h4>
-    <p>Your uploaded photo is used only to generate your video. Photos and generated files are deleted from our servers within 30 days of delivery. We never sell your data or use your photo to train models. Payments are processed by our payment provider; we never see or store your card number.</p>
+    <p>Your uploaded photo is used only to generate your preview and video. Photos and generated files are deleted from our servers within 30 days of delivery. We never sell your data or use your photo to train models. Payments are processed by our payment provider; we never see or store your card number.</p>
     <h4>Pricing &amp; billing</h4>
-    <p>The opening frame is free. One video is US$12.99; three videos are US$24.99. Every purchase is a one-time payment at checkout — no subscription, no recurring billing cycle, no auto-renewal. See the <a href="/terms.html">Terms of Service</a> and <a href="/aup.html">Acceptable Use Policy</a> for full details.</p>
+    <p>Preview is free. One video is US$12.99; three videos are US$24.99. Every purchase is a one-time payment at checkout — no subscription, no recurring billing cycle, no auto-renewal. See the <a href="/terms.html">Terms of Service</a> and <a href="/aup.html">Acceptable Use Policy</a> for full details.</p>
     <h4>Refund policy</h4>
     <p>Every paid video includes one free re-make if the result doesn't resemble the photo. If the re-make still fails, contact us within 7 days of delivery for a full refund to your original payment method. Refunds are not available for videos that were delivered correctly and simply not posted.</p>
     <h4>Support</h4>
@@ -152,11 +153,31 @@
   const drop=document.getElementById('drop'),file=document.getElementById('file'),
         note=document.getElementById('note');
   drop.addEventListener('click',()=>file.click());
-  file.addEventListener('change',()=>{
-    const f=file.files[0]; if(!f)return;
-    drop.querySelector('strong').textContent='Photo added: '+f.name;
-    note.textContent='That\u2019s your seat. Checkout unlocks the push-in, the turn and the wink.';
-  });
+
+  async function acceptPhoto(f, okNote){
+    const okType=/^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);
+    if(!okType){file.value='';note.textContent='That file is not a photo we can use — please choose a JPG, PNG or WebP.';return;}
+    const url=URL.createObjectURL(f);
+    try{
+      const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+      const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+      if(blob){
+        try{const dt=new DataTransfer();dt.items.add(new File([blob],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}));file.files=dt.files;}catch(e){}
+        const thumb=document.getElementById('thumb');
+        thumb.src=URL.createObjectURL(blob);thumb.hidden=false;thumb.style.display='block';
+      }
+      drop.querySelector('strong').textContent='Photo added \u2713 tap to change';
+      note.textContent=okNote;
+    }catch(e){
+      file.value='';
+      note.textContent='We could not read that photo — please try a JPG, PNG or WebP.';
+    }finally{URL.revokeObjectURL(url);}
+  }
+  file.addEventListener('change',()=>{const f=file.files[0];if(f)acceptPhoto(f,'That’s your seat. Checkout unlocks the push-in, the turn and the wink.');});
   document.getElementById('variants').addEventListener('click',e=>{
     if(e.target.tagName!=='BUTTON')return;
     document.querySelectorAll('#variants button').forEach(b=>b.classList.remove('on'));
@@ -170,7 +191,7 @@
     const link=a.textContent.includes('three')?CHECKOUT.crew:CHECKOUT.single;
     if(!file.files[0]){note.textContent='Add your photo first — then checkout unlocks your video.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(!document.getElementById('consent').checked){note.textContent='Please tick the consent box so we can film you.';return;}
-    if(!link){note.textContent='Checkout link is being connected — your seat is saved.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(!link){note.textContent='Checkout link is being connected — your preview seat is saved.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
     location.href=link+(link.includes('?')?'&':'?')+'success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html');
   }));
 </script>
