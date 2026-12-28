@@ -24,7 +24,7 @@ section{padding:48px 0;border-top:1px solid #333a4d}h2{text-align:center;font-we
 .cta{display:block;text-align:center;background:#d8b36a;color:#10131c;text-decoration:none;border-radius:999px;padding:13px;margin-top:16px}
 .cta.ghost{background:transparent;color:#f2ead8;border:1px solid #f2ead8}.pop{border-color:#d8b36a}
 details{background:#171c2a;border:1px solid #333a4d;border-radius:14px;padding:18px 22px;margin-bottom:12px}details p{color:#b9b2a2;margin-top:8px;font-size:15px}
-footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:13px}footer a{color:#d8b36a}
+footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:13px}footer a{color:#d8b36a}.variants{display:flex;gap:8px;margin-top:16px}.variants button{font-family:inherit;border:1px solid #454e66;background:transparent;color:#f2ead8;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}.variants button.on{background:#d8b36a;color:#10131c;border-color:#d8b36a}.nextstep{margin-top:18px;border-top:1px solid #333a4d;padding-top:16px}.makebtn{display:block;width:100%;text-align:center;background:#d8b36a;color:#10131c;border:0;border-radius:999px;padding:15px;margin-top:12px;font-family:inherit;font-size:16px;cursor:pointer}.makebtn:disabled{opacity:.38;cursor:not-allowed}.crewlink{display:block;text-align:center;margin-top:10px;color:#b9b2a2;font-size:14px;background:none;border:0;width:100%;font-family:inherit;cursor:pointer;text-decoration:underline}
 </style></head><body><div class="wrap">
 <header><div class="brand">Front Row <b>AI</b></div><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
 <div class="hero"><div class="kicker">2026 vs 2027 Handshake</div>
@@ -34,7 +34,9 @@ footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:
 <div class="stage">
 <div class="panel"><h3>1 · Your photo</h3><p>One sharp, front-facing photo of one adult, even light, no sunglasses or heavy filters. The same face appears on both sides of the split.</p>
 <div class="drop" id="drop"><strong>Tap to upload a photo</strong><br><small>JPG, PNG or WebP · one adult</small><img id="thumb" alt="Your uploaded photo" hidden style="margin:14px auto 0;max-width:180px;max-height:240px;border-radius:12px;object-fit:cover"><input type="file" id="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden></div>
-<label><input type="checkbox" id="consent"><span>I own this photo or have permission. The person is 18+, not a public figure, and I won't use it for sexual or intimate content.</span></label></div>
+<div class="variants" id="variants"><button class="on" data-v="you">Just me</button></div>
+<label><input type="checkbox" id="consent"><span>I own this photo or have permission. The person is 18+, not a public figure, and I won't use it for sexual or intimate content.</span></label>
+<div class="nextstep" id="nextstep"><h3 style="font-weight:400;font-size:18px">2 · Make your video</h3><p id="flowNote">Add a photo, tap Just me, tick the box — then this button takes you to checkout.</p><button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button><button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button></div></div>
 <div><video src="sample.mp4" poster="sample-poster.jpg" autoplay controls playsinline muted loop></video>
 <p class="note" id="note">Tap the sample for sound. Upload one photo and checkout unlocks your video.</p></div>
 </div>
@@ -87,11 +89,20 @@ drop.onclick=()=>file.click();
       note.textContent='We could not read that photo — please try a JPG, PNG or WebP.';
     }finally{URL.revokeObjectURL(url);}
   }
-file.onchange=()=>{if(file.files[0])acceptPhoto(file.files[0],'Photo in. Checkout unlocks your handshake video.')};
+const flowNote=document.getElementById('flowNote'),makeBtn=document.getElementById('makeBtn'),crewBtn=document.getElementById('crewBtn'),consent=document.getElementById('consent');
+let photoReady=false;
+function updateFlow(){const ready=photoReady&&consent.checked;makeBtn.disabled=!ready;crewBtn.disabled=!ready;
+flowNote.textContent=!photoReady?'Add a photo above first — then tap Just me.':(!consent.checked?'Just you it is. Tick the consent box and the checkout button unlocks.':'Just you — all set. Checkout unlocks your handshake video.');
+note.textContent=flowNote.textContent;}
+file.onchange=async()=>{if(!file.files[0])return;photoReady=false;updateFlow();await acceptPhoto(file.files[0],'Photo in.');photoReady=!!file.files[0];updateFlow();if(photoReady)document.getElementById('nextstep').scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('variants').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#variants button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');updateFlow();if(photoReady)document.getElementById('nextstep').scrollIntoView({behavior:'smooth',block:'center'})});
+consent.addEventListener('change',updateFlow);
 document.getElementById('try').onclick=e=>{e.preventDefault();drop.scrollIntoView({behavior:'smooth',block:'center'})};
 const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
 document.querySelectorAll('[data-checkout]').forEach(a=>a.onclick=e=>{e.preventDefault();
 if(!file.files[0]){note.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return}
 if(!document.getElementById('consent').checked){note.textContent='Please tick the consent box.';return}
 location.href=CHECKOUT[a.dataset.checkout]+'&success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html')});
+function goCheckout(kind){if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return}if(!consent.checked){flowNote.textContent='Tick the consent box first.';return}makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Taking you to secure checkout…';location.href=CHECKOUT[kind]+'&success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html')}
+makeBtn.addEventListener('click',()=>goCheckout('single'));crewBtn.addEventListener('click',()=>goCheckout('crew'));updateFlow();
 </script></body></html>
