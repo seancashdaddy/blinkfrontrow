@@ -121,14 +121,14 @@
     </div>
     <div>
       <div class="compare" aria-label="Drag to compare your photo with the AI video">
-        <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-        <div class="before"><img src="before.jpg" alt="Original photo"></div>
+        <video class="ai-vid" src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <div class="before"><video class="before-vid" src="before.mp4" poster="before.jpg" autoplay muted loop playsinline preload="auto" aria-label="Original photo"></video></div>
         <span class="tag l">Your photo</span><span class="tag r">AI video</span>
         <div class="handle"><span class="knob">&#8596;</span></div>
         <input type="range" min="0" max="100" value="50" aria-label="Compare slider">
       </div>
       <button class="soundbtn" type="button">Tap for sound</button>
-      <p class="preview-note" id="note">Drag the slider — left is the photo, right is the AI video. Yours adds your face: the slow push-in, the turn, and the wink.</p>
+      <p class="preview-note" id="note">Drag the slider — left is the original photo, right is the AI video, both playing in sync. Yours adds your face: the slow push-in, the turn, and the wink.</p>
     </div>
   </div>
 
@@ -247,16 +247,42 @@
 
 <script>
 document.querySelectorAll('.compare').forEach(function(c){
-  var range=c.querySelector('input[type=range]'),vid=c.querySelector('video');
+  var range=c.querySelector('input[type=range]');
+  var vid=c.querySelector('.ai-vid')||c.querySelector('video');
+  var before=c.querySelector('.before-vid');
   function set(p){p=Math.max(0,Math.min(100,p));c.style.setProperty('--pos',p+'%');range.value=p;}
   range.addEventListener('input',function(){set(+range.value);});
   function move(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
-  c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);move(e);});
+  c.addEventListener('pointerdown',function(e){try{c.setPointerCapture(e.pointerId);}catch(_){}move(e);kick();});
   c.addEventListener('pointermove',function(e){if(e.buttons)move(e);});
-  vid.muted=true;var kick=function(){var p=vid.play();if(p&&p.catch)p.catch(function(){});};
-  vid.addEventListener('canplay',kick);document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});kick();
+  vid.muted=true;if(before)before.muted=true;
+  var started=false;
+  function playBoth(){
+    if(before&&Math.abs(before.currentTime-vid.currentTime)>0.12&&!before.seeking){try{before.currentTime=vid.currentTime;}catch(_){}}
+    [vid,before].forEach(function(v){if(v&&v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}});
+  }
+  function kick(){
+    if(started){playBoth();return;}
+    var vids=before?[vid,before]:[vid];
+    var ready=vids.map(function(v){return v.readyState>=3?Promise.resolve():new Promise(function(res){v.addEventListener('canplay',res,{once:true});});});
+    Promise.all(ready).then(function(){
+      if(started)return;started=true;
+      vids.forEach(function(v){try{v.currentTime=0;}catch(_){}});
+      playBoth();
+    });
+  }
+  if(before){
+    setInterval(function(){
+      if(document.hidden||vid.paused)return;
+      if(before.paused){playBoth();return;}
+      if(Math.abs(before.currentTime-vid.currentTime)>0.15&&!before.seeking){try{before.currentTime=vid.currentTime;}catch(_){}}
+    },500);
+    vid.addEventListener('seeked',function(){if(Math.abs(before.currentTime-vid.currentTime)>0.15&&!before.seeking){try{before.currentTime=vid.currentTime;}catch(_){}}});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+  kick();
   var btn=c.parentElement.querySelector('.soundbtn');
-  if(btn)btn.addEventListener('click',function(){vid.muted=!vid.muted;btn.textContent=vid.muted?'Tap for sound':'Sound on — tap to mute';if(!vid.muted)vid.play();});
+  if(btn)btn.addEventListener('click',function(){vid.muted=!vid.muted;btn.textContent=vid.muted?'Tap for sound':'Sound on — tap to mute';kick();});
 });
 </script>
 </body>
