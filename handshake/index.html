@@ -33,7 +33,7 @@ footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:
 <div class="badges"><span>1 photo</span><span>9 s vertical</span><span>No sign-up</span><span>No watermark</span><span>One-time price</span></div></div>
 <div class="stage">
 <div class="panel"><h3>1 · Your photo</h3><p>One sharp, front-facing photo of one adult, even light, no sunglasses or heavy filters. The same face appears on both sides of the split.</p>
-<div class="drop" id="drop"><strong>Tap to upload a photo</strong><br><small>JPG or PNG · one adult</small><input type="file" id="file" accept="image/*" hidden></div>
+<div class="drop" id="drop"><strong>Tap to upload a photo</strong><br><small>JPG, PNG or WebP · one adult</small><img id="thumb" alt="Your uploaded photo" hidden style="margin:14px auto 0;max-width:180px;max-height:240px;border-radius:12px;object-fit:cover"><input type="file" id="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden></div>
 <label><input type="checkbox" id="consent"><span>I own this photo or have permission. The person is 18+, not a public figure, and I won't use it for sexual or intimate content.</span></label></div>
 <div><video src="sample.mp4" poster="sample-poster.jpg" autoplay controls playsinline muted loop></video>
 <p class="note" id="note">Tap the sample for sound. Upload one photo and checkout unlocks your video.</p></div>
@@ -63,7 +63,31 @@ footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:
 <script>
 const drop=document.getElementById('drop'),file=document.getElementById('file'),note=document.getElementById('note');
 drop.onclick=()=>file.click();
-file.onchange=()=>{if(file.files[0])note.textContent='Photo in. Checkout unlocks your handshake video.'};
+
+  async function acceptPhoto(f, okNote){
+    const okType=/^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);
+    if(!okType){file.value='';note.textContent='That file is not a photo we can use — please choose a JPG, PNG or WebP.';return;}
+    const url=URL.createObjectURL(f);
+    try{
+      const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+      const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+      if(blob){
+        try{const dt=new DataTransfer();dt.items.add(new File([blob],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}));file.files=dt.files;}catch(e){}
+        const thumb=document.getElementById('thumb');
+        thumb.src=URL.createObjectURL(blob);thumb.hidden=false;thumb.style.display='block';
+      }
+      drop.querySelector('strong').textContent='Photo added \u2713 tap to change';
+      note.textContent=okNote;
+    }catch(e){
+      file.value='';
+      note.textContent='We could not read that photo — please try a JPG, PNG or WebP.';
+    }finally{URL.revokeObjectURL(url);}
+  }
+file.onchange=()=>{if(file.files[0])acceptPhoto(file.files[0],'Photo in. Checkout unlocks your handshake video.')};
 document.getElementById('try').onclick=e=>{e.preventDefault();drop.scrollIntoView({behavior:'smooth',block:'center'})};
 const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
 document.querySelectorAll('[data-checkout]').forEach(a=>a.onclick=e=>{e.preventDefault();
