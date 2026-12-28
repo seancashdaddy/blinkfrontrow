@@ -31,6 +31,12 @@
   .variants{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
   .variants button{font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
   .variants button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+  .nextstep{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+  .nextstep h3{font-weight:400;font-size:18px;margin-bottom:6px}
+  .nextstep p{font-size:14px}
+  .makebtn{display:block;width:100%;text-align:center;background:var(--ink);color:var(--ivory);border:0;border-radius:999px;padding:15px;margin-top:12px;font-family:inherit;font-size:16px;cursor:pointer}
+  .makebtn:disabled{opacity:.38;cursor:not-allowed}
+  .crewlink{display:block;text-align:center;margin-top:10px;color:var(--muted);font-size:14px;background:none;border:0;width:100%;font-family:inherit;cursor:pointer;text-decoration:underline}
   label.consent{display:flex;gap:9px;margin-top:16px;font-size:13px;color:var(--muted);align-items:flex-start}
   .phone{margin:0 auto;width:min(320px,100%);aspect-ratio:9/16;border-radius:30px;background:linear-gradient(180deg,#2b241b 0%,#171310 55%,#0d0b09 100%);position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(25,22,18,.28)}
   .runway{position:absolute;left:50%;top:0;width:46%;height:62%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(246,241,231,.92),rgba(246,241,231,.25));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
@@ -96,6 +102,12 @@
         <button data-v="duo">Me + a friend</button>
       </div>
       <label class="consent"><input type="checkbox" id="consent"> <span>I confirm this is my own photo (or my pet), or I have permission from the person in it, and they are 18 or older.</span></label>
+      <div class="nextstep" id="nextstep">
+        <h3>2 · Make your video</h3>
+        <p id="flowNote">Add a photo, pick who is in it, tick the box — then this button takes you to checkout.</p>
+        <button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button>
+        <button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button>
+      </div>
     </div>
     <div>
       <div class="phone">
@@ -177,12 +189,25 @@
       note.textContent='We could not read that photo — please try a JPG, PNG or WebP.';
     }finally{URL.revokeObjectURL(url);}
   }
-  file.addEventListener('change',()=>{const f=file.files[0];if(f)acceptPhoto(f,'That’s your seat. Checkout unlocks the push-in, the turn and the wink.');});
+  const flowNote=document.getElementById('flowNote'),makeBtn=document.getElementById('makeBtn'),crewBtn=document.getElementById('crewBtn'),consent=document.getElementById('consent');
+  let variant='you',photoReady=false;
+  const variantLabel={you:'Just you',pet:'Your pet',duo:'You + a friend'};
+  function updateFlow(){
+    const ready=photoReady&&consent.checked;
+    makeBtn.disabled=!ready;crewBtn.disabled=!ready;
+    if(!photoReady)flowNote.textContent='Add a photo above first — then pick who is in it.';
+    else if(!consent.checked)flowNote.textContent=variantLabel[variant]+' it is. Tick the consent box and the checkout button unlocks.';
+    else flowNote.textContent=variantLabel[variant]+' — all set. Checkout unlocks the push-in, the turn and the wink.';
+    note.textContent=flowNote.textContent;
+  }
+  file.addEventListener('change',async()=>{const f=file.files[0];if(!f)return;photoReady=false;updateFlow();await acceptPhoto(f,'Photo in.');photoReady=!!file.files[0];updateFlow();if(photoReady)document.getElementById('nextstep').scrollIntoView({behavior:'smooth',block:'center'});});
   document.getElementById('variants').addEventListener('click',e=>{
     if(e.target.tagName!=='BUTTON')return;
     document.querySelectorAll('#variants button').forEach(b=>b.classList.remove('on'));
-    e.target.classList.add('on');
+    e.target.classList.add('on');variant=e.target.dataset.v;updateFlow();
+    if(photoReady)document.getElementById('nextstep').scrollIntoView({behavior:'smooth',block:'center'});
   });
+  consent.addEventListener('change',updateFlow);
   // Waffo permanent product purchase links (Dashboard -> Products -> Copy Link).
   // Fill these two, then checkout goes live. success_url returns buyer to success page.
   const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
@@ -194,6 +219,15 @@
     if(!link){note.textContent='Checkout link is being connected — your preview seat is saved.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
     location.href=link+(link.includes('?')?'&':'?')+'success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html');
   }));
+  function goCheckout(kind){
+    if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(!consent.checked){flowNote.textContent='Tick the consent box first.';consent.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Taking you to secure checkout…';
+    location.href=CHECKOUT[kind]+'&success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html');
+  }
+  makeBtn.addEventListener('click',()=>goCheckout('single'));
+  crewBtn.addEventListener('click',()=>goCheckout('crew'));
+  updateFlow();
 </script>
 </body>
 </html>
