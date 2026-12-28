@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Tactical AI Video Generator — Range Day</title>
+<meta name="description" content="Upload one photo. You gear up in black tactical kit and skull mask, work the steel targets, reload and stare down the camera. No sign-up, no subscription, no watermark.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Georgia,serif;background:#10131c;color:#f2ead8;line-height:1.55}
+.wrap{max-width:1060px;margin:auto;padding:0 20px}header{padding:20px 0;display:flex;justify-content:space-between;border-bottom:1px solid #333a4d}
+.brand{letter-spacing:.28em;font-size:13px;text-transform:uppercase}.brand b{color:#d8b36a}nav a{color:#b9b2a2;margin-left:20px;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:56px 0 28px}.kicker{letter-spacing:.32em;font-size:12px;color:#d8b36a;text-transform:uppercase}
+h1{font-size:clamp(36px,6vw,62px);font-weight:400;line-height:1.08;margin:14px 0}h1 em{color:#d8b36a}
+.sub{max-width:640px;margin:auto;color:#c9c2b2;font-size:18px}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0}.badges span{border:1px solid #454e66;border-radius:999px;padding:6px 14px;font-size:13px}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:28px 0 52px;align-items:start}@media(max-width:760px){.stage{grid-template-columns:1fr}}
+.panel{background:#171c2a;border:1px solid #333a4d;border-radius:18px;padding:26px}.panel p{color:#b9b2a2;font-size:15px}
+.drop{margin-top:18px;border:1.5px dashed #d8b36a;border-radius:14px;padding:32px 16px;text-align:center;cursor:pointer}
+label{display:flex;gap:9px;margin-top:16px;font-size:13px;color:#b9b2a2}
+video{width:min(320px,100%);aspect-ratio:9/16;object-fit:cover;border-radius:28px;display:block;margin:auto;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+.note{text-align:center;color:#b9b2a2;font-size:13px;margin-top:12px}
+section{padding:48px 0;border-top:1px solid #333a4d}h2{text-align:center;font-weight:400;font-size:32px;margin-bottom:8px}
+.sec-sub{text-align:center;color:#b9b2a2;margin-bottom:30px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.card{background:#171c2a;border:1px solid #333a4d;border-radius:16px;padding:24px}.card .n{color:#d8b36a;letter-spacing:.3em;font-size:12px}
+.card h3{font-weight:400;margin:10px 0 6px}.card p,.card li{color:#b9b2a2;font-size:15px}.price{font-size:38px;margin:10px 0}
+.card ul{list-style:none}.card li::before{content:"— ";color:#d8b36a}
+.cta{display:block;text-align:center;background:#d8b36a;color:#10131c;text-decoration:none;border-radius:999px;padding:13px;margin-top:16px}
+.cta.ghost{background:transparent;color:#f2ead8;border:1px solid #f2ead8}.pop{border-color:#d8b36a}
+details{background:#171c2a;border:1px solid #333a4d;border-radius:14px;padding:18px 22px;margin-bottom:12px}details p{color:#b9b2a2;margin-top:8px;font-size:15px}
+footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:13px}footer a{color:#d8b36a}.variants{display:flex;gap:8px;margin-top:16px}.variants button{font-family:inherit;border:1px solid #454e66;background:transparent;color:#f2ead8;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}.variants button.on{background:#d8b36a;color:#10131c;border-color:#d8b36a}.nextstep{margin-top:18px;border-top:1px solid #333a4d;padding-top:16px}.makebtn{display:block;width:100%;text-align:center;background:#d8b36a;color:#10131c;border:0;border-radius:999px;padding:15px;margin-top:12px;font-family:inherit;font-size:16px;cursor:pointer}.makebtn:disabled{opacity:.38;cursor:not-allowed}.crewlink{display:block;text-align:center;margin-top:10px;color:#b9b2a2;font-size:14px;background:none;border:0;width:100%;font-family:inherit;cursor:pointer;text-decoration:underline}
+
+  .compare{--pos:50%;margin:0 auto;width:min(320px,100%);aspect-ratio:9/16;border-radius:30px;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5);touch-action:none;cursor:ew-resize;user-select:none;background:#111}
+  .compare video,.compare .before,.compare .before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .compare .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);z-index:2}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);z-index:3;box-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none}
+  .compare .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#191612;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+  .compare .tag{position:absolute;top:14px;z-index:4;background:rgba(0,0,0,.55);color:#fff;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;pointer-events:none}
+  .compare .tag.l{left:14px}.compare .tag.r{right:14px}
+  .compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:ew-resize;margin:0}
+  .soundbtn{display:block;margin:12px auto 0;background:none;border:1px solid var(--line,#454e66);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer;color:inherit}
+</style></head><body><div class="wrap">
+<header><div class="brand">Front Row <b>AI</b></div><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
+<div class="hero"><div class="kicker">Ghost Tactical</div>
+<h1>Mask on.<br><em>Range day.</em></h1>
+<p class="sub">Upload one photo. You gear up in black tactical kit and skull mask, work the steel targets, reload and stare down the camera.</p>
+<div class="badges"><span>1 photo</span><span>9 s vertical</span><span>No sign-up</span><span>No watermark</span><span>One-time price</span></div></div>
+<div class="stage">
+<div class="panel"><h3>1 · Your photo</h3><p>One sharp, front-facing photo of one adult, even light, no sunglasses or heavy filters. Your face stays yours through the whole scene.</p>
+<div class="drop" id="drop"><strong>Tap to upload a photo</strong><br><small>JPG, PNG or WebP · one adult</small><img id="thumb" alt="Your uploaded photo" hidden style="margin:14px auto 0;max-width:180px;max-height:240px;border-radius:12px;object-fit:cover"><input type="file" id="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" hidden></div>
+<div class="variants" id="variants"><button class="on" data-v="you">Just me</button></div>
+<label><input type="checkbox" id="consent"><span>I own this photo or have permission. The person is 18+, not a public figure, and I won't use it for sexual or intimate content.</span></label>
+<div class="nextstep" id="nextstep"><h3 style="font-weight:400;font-size:18px">2 · Make your video</h3><p id="flowNote">Add a photo, tap Just me, tick the box — then this button takes you to checkout.</p><input type="email" id="email" placeholder="Email for delivery" autocomplete="email" style="width:100%;padding:13px 16px;margin-top:12px;border:1px solid #cbbfa5;border-radius:999px;font-family:inherit;font-size:15px;background:#fff;color:#191612"><button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button><button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button></div></div>
+<div><div class="compare" aria-label="Drag to compare your photo with the AI video">
+        <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="before"><img src="before.jpg" alt="Original photo"></div>
+        <span class="tag l">Your photo</span><span class="tag r">AI video</span>
+        <div class="handle"><span class="knob">&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare slider">
+      </div>
+      <button class="soundbtn" type="button">Tap for sound</button>
+<p class="note" id="note">Drag the slider — left is the photo, right is the AI video. Upload one photo and checkout unlocks your video.</p></div>
+</div>
+<section id="how"><h2>Second by second</h2><p class="sec-sub">One photo in, one video out. No prompt, no app, no editing.</p><div class="grid3"><div class="card"><div class="n">0–3 S</div><h3>The setup</h3><p>Upload one photo. You gear up in black tactical kit and skull mask, work the steel targets, reload and stare down the camera.</p></div><div class="card"><div class="n">3–6 S</div><h3>The moment</h3><p>The action peaks — this is the frame people replay and share.</p></div><div class="card"><div class="n">6–9 S</div><h3>The reveal</h3><p>Final pose to camera. Ready for TikTok, Reels and Shorts.</p></div></div></section>
+<section id="pricing"><h2>Pricing</h2><p class="sec-sub">One-time payment. No subscription, nothing auto-renews.</p>
+<div class="grid3">
+<div class="card"><h3>Free still</h3><div class="price">$0</div><ul><li>Still frame of both selves</li><li>Check the likeness first</li><li>No card required</li></ul><a class="cta ghost" href="#" id="try">Try it free</a></div>
+<div class="card pop"><h3>Ghost Tactical Video</h3><div class="price">$12.99</div><ul><li>9-second vertical MP4</li><li>Runway music included, no watermark</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#" data-checkout="single">Make my video</a></div>
+<div class="card"><h3>Three Videos</h3><div class="price">$24.99</div><ul><li>Three templates or three people</li><li>Same quality</li><li>Best for a New Year series</li></ul><a class="cta ghost" href="#" data-checkout="crew">Make three</a></div>
+</div></section>
+<section id="faq"><h2>Questions, answered</h2><p class="sec-sub">&nbsp;</p>
+<details><summary>Do I upload more than one photo?</summary><p>No — one clear front-facing photo. Both your 2026 and 2027 selves are made from it.</p></details>
+<details><summary>Can I check before paying?</summary><p>Yes. The still is free and needs no sign-up. Pay only if the face looks like you.</p></details>
+<details><summary>Is there a watermark or caption?</summary><p>No watermark and no burned-in caption — Add your own words in TikTok or Reels.</p></details>
+<details><summary>How long does it take, and what happens to my photo?</summary><p>Most videos arrive by email within minutes. Your photo is used only to make your video and deleted within 30 days. See our <a href="../privacy.html">Privacy Policy</a>.</p></details>
+<details><summary>What if it doesn't look like me?</summary><p>Every paid video includes one free re-make. If that still misses, email us within 7 days for a refund.</p></details>
+</section>
+<footer><p><a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="../aup.html">Acceptable Use</a> · <a href="../index.html">Front Row template</a></p>
+<p style="margin-top:10px">Customer support: <a href="mailto:seancashdaddy@gmail.com">seancashdaddy@gmail.com</a>. AI-generated video — switch on your platform's AI disclosure when posting.</p><p>All trademarks, music and likenesses belong to their respective owners. If you believe any content infringes your rights, contact <a href="mailto:seancashdaddy@gmail.com">seancashdaddy@gmail.com</a> and we will remove it promptly.</p></footer>
+</div>
+<script>
+const drop=document.getElementById('drop'),file=document.getElementById('file'),note=document.getElementById('note');
+drop.onclick=()=>file.click();
+
+  async function acceptPhoto(f, okNote){
+    const okType=/^image\/(jpeg|png|webp)$/.test(f.type)||/\.(jpe?g|png|webp)$/i.test(f.name);
+    if(!okType){file.value='';note.textContent='That file is not a photo we can use — please choose a JPG, PNG or WebP.';return;}
+    const url=URL.createObjectURL(f);
+    try{
+      const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
+      const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement('canvas');
+      c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+      if(blob){
+        try{const dt=new DataTransfer();dt.items.add(new File([blob],f.name.replace(/\.[^.]+$/,'')+'.jpg',{type:'image/jpeg'}));file.files=dt.files;}catch(e){}
+        const thumb=document.getElementById('thumb');
+        thumb.src=URL.createObjectURL(blob);thumb.hidden=false;thumb.style.display='block';
+      }
+      drop.querySelector('strong').textContent='Photo added \u2713 tap to change';
+      note.textContent=okNote;
+    }catch(e){
+      file.value='';
+      note.textContent='We could not read that photo — please try a JPG, PNG or WebP.';
+    }finally{URL.revokeObjectURL(url);}
+  }
+const flowNote=document.getElementById('flowNote'),makeBtn=document.getElementById('makeBtn'),crewBtn=document.getElementById('crewBtn'),consent=document.getElementById('consent');
+let photoReady=false;
+function updateFlow(){const ready=photoReady&&consent.checked;makeBtn.disabled=!ready;crewBtn.disabled=!ready;
+flowNote.textContent=!photoReady?'Add a photo above first — then tap Just me.':(!consent.checked?'Just you it is. Tick the consent box and the checkout button unlocks.':'Just you — all set. Checkout unlocks your video.');
+note.textContent=flowNote.textContent;}
+file.onchange=async()=>{if(!file.files[0])return;photoReady=false;updateFlow();await acceptPhoto(file.files[0],'Photo in.');photoReady=!!file.files[0];updateFlow();if(photoReady)document.getElementById('nextstep').scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('variants').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;document.querySelectorAll('#variants button').forEach(b=>b.classList.remove('on'));e.target.classList.add('on');updateFlow();if(photoReady)document.getElementById('nextstep').scrollIntoView({behavior:'smooth',block:'center'})});
+consent.addEventListener('change',updateFlow);
+document.getElementById('try').onclick=e=>{e.preventDefault();drop.scrollIntoView({behavior:'smooth',block:'center'})};
+const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
+document.querySelectorAll('[data-checkout]').forEach(a=>a.onclick=e=>{e.preventDefault();goCheckout(a.dataset.checkout)});
+const API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://127.0.0.1:8787':'https://blinkfrontrow-api.seancashdaddy.workers.dev';
+  async function goCheckout(kind){
+    if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(!consent.checked){flowNote.textContent='Tick the consent box first.';consent.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    const email=document.getElementById('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is delivered there and on the next page.';document.getElementById('email').focus();return;}
+    makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Uploading your photo…';
+    try{
+      const fd=new FormData();
+      fd.append('photo',file.files[0]);fd.append('email',email);fd.append('consent','yes');
+      fd.append('template','ghost');fd.append('plan',kind);
+      fd.append('variant',typeof variant!=='undefined'?variant:'you');
+      const r=await fetch(API+'/upload',{method:'POST',body:fd});
+      const j=await r.json().catch(()=>null);
+      if(!r.ok||!j||!j.checkoutUrl)throw new Error((j&&j.error)||('upload_'+r.status));
+      flowNote.textContent='Photo received. Taking you to secure checkout…';
+      location.href=j.checkoutUrl;
+    }catch(e){
+      flowNote.textContent='Upload did not go through — please check your connection and tap again. You have not been charged.';
+      makeBtn.disabled=false;crewBtn.disabled=false;
+    }
+  }
+makeBtn.addEventListener('click',()=>goCheckout('single'));crewBtn.addEventListener('click',()=>goCheckout('crew'));updateFlow();
+</script>
+<script>
+document.querySelectorAll('.compare').forEach(function(c){
+  var range=c.querySelector('input[type=range]'),vid=c.querySelector('video');
+  function set(p){p=Math.max(0,Math.min(100,p));c.style.setProperty('--pos',p+'%');range.value=p;}
+  range.addEventListener('input',function(){set(+range.value);});
+  function move(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
+  c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);move(e);});
+  c.addEventListener('pointermove',function(e){if(e.buttons)move(e);});
+  var btn=c.parentElement.querySelector('.soundbtn');
+  if(btn)btn.addEventListener('click',function(){vid.muted=!vid.muted;btn.textContent=vid.muted?'Tap for sound':'Sound on — tap to mute';if(!vid.muted)vid.play();});
+});
+</script>
+</body></html>
