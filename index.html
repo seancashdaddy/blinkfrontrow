@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fashion Show Front Row AI — Put Yourself (or Your Pet) in the Front Row</title>
+<meta name="description" content="Upload one photo and get a 10-second vertical video: seated front row at a fashion show, camera pushes in, you turn and wink. Free preview frame first, pay only if you love it.">
+<style>
+  :root{--ivory:#f6f1e7;--ink:#191612;--gold:#c9a86a;--muted:#6f675a;--card:#fffdf8;--line:#e3d9c6}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--ivory);color:var(--ink);line-height:1.55}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line)}
+  .brand{letter-spacing:.28em;font-size:13px;text-transform:uppercase}
+  .brand b{color:var(--gold)}
+  nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px}
+  .hero{padding:64px 0 40px;text-align:center}
+  .kicker{letter-spacing:.34em;font-size:12px;text-transform:uppercase;color:var(--gold)}
+  h1{font-size:clamp(38px,6vw,64px);font-weight:400;line-height:1.08;margin:16px 0}
+  h1 em{font-style:italic;color:var(--gold)}
+  .sub{max-width:620px;margin:0 auto;color:var(--muted);font-size:18px}
+  .stage{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;padding:36px 0 56px}
+  @media(max-width:760px){.stage{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .panel h2{font-size:22px;font-weight:400;margin-bottom:8px}
+  .panel p{color:var(--muted);font-size:15px}
+  .drop{margin-top:18px;border:1.5px dashed var(--gold);border-radius:14px;padding:34px 18px;text-align:center;cursor:pointer;background:#fbf7ee}
+  .drop:hover{background:#f7efdd}
+  .drop strong{display:block;font-size:17px;margin-bottom:4px}
+  .drop span{color:var(--muted);font-size:13px}
+  .variants{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .variants button{font-family:inherit;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;font-size:14px}
+  .variants button.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+  label.consent{display:flex;gap:9px;margin-top:16px;font-size:13px;color:var(--muted);align-items:flex-start}
+  .phone{margin:0 auto;width:min(320px,100%);aspect-ratio:9/16;border-radius:30px;background:linear-gradient(180deg,#2b241b 0%,#171310 55%,#0d0b09 100%);position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(25,22,18,.28)}
+  .runway{position:absolute;left:50%;top:0;width:46%;height:62%;transform:translateX(-50%);background:linear-gradient(180deg,rgba(246,241,231,.92),rgba(246,241,231,.25));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+  .lights{position:absolute;inset:0;background:radial-gradient(circle at 18% 12%,rgba(201,168,106,.5),transparent 34%),radial-gradient(circle at 82% 12%,rgba(201,168,106,.5),transparent 34%)}
+  .seatrow{position:absolute;left:0;right:0;bottom:0;height:44%;display:flex;align-items:flex-end;justify-content:center;gap:6px;padding:0 10px}
+  .guest{flex:1;height:78%;border-radius:60px 60px 0 0;background:linear-gradient(180deg,#3a332a,#241f19);opacity:.92}
+  .you{flex:1.5;height:96%;border-radius:70px 70px 0 0;overflow:hidden;position:relative;background:#4a4033;border:2px solid var(--gold)}
+  .you img{width:100%;height:100%;object-fit:cover;display:none}
+  .you .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d8c9a8;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px}
+  .caption{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#f6f1e7;font-size:12px;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+  .preview-note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+  section{padding:52px 0;border-top:1px solid var(--line)}
+  h2.sec{font-size:32px;font-weight:400;text-align:center;margin-bottom:8px}
+  .sec-sub{text-align:center;color:var(--muted);margin-bottom:32px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+  .card .n{color:var(--gold);letter-spacing:.3em;font-size:12px}
+  .card h3{font-weight:400;font-size:20px;margin:10px 0 6px}
+  .card p{color:var(--muted);font-size:15px}
+  .price{font-size:38px;margin:12px 0 2px}
+  .price small{font-size:14px;color:var(--muted)}
+  .card ul{list-style:none;margin:14px 0;color:var(--muted);font-size:15px}
+  .card li{padding:4px 0}
+  .card li::before{content:"— ";color:var(--gold)}
+  .cta{display:block;text-align:center;background:var(--ink);color:var(--ivory);text-decoration:none;border-radius:999px;padding:13px;margin-top:16px;font-size:15px}
+  .cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+  .pop{border-color:var(--gold);box-shadow:0 14px 34px rgba(201,168,106,.22)}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-size:17px}
+  details p{color:var(--muted);margin-top:10px;font-size:15px}
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+  footer h4{color:var(--ink);font-weight:400;font-size:16px;margin:22px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">Front Row <b>AI</b></div>
+    <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">Fashion Show Front Row</div>
+    <h1>Front row. Camera finds you.<br><em>You wink.</em></h1>
+    <p class="sub">Upload one photo — of you, or your cat — and get a 10-second vertical video seated front row at a fashion show. See your free preview frame first. Pay only if you love it.</p>
+  </div>
+
+  <div class="stage">
+    <div class="panel">
+      <h2>1 · Add your photo</h2>
+      <p>A clear half-body photo works best. Your photo is only used to make your video and is deleted after delivery.</p>
+      <div class="drop" id="drop">
+        <strong>Tap to upload a photo</strong>
+        <span>JPG or PNG · one person or one pet</span>
+        <input type="file" id="file" accept="image/*" hidden>
+      </div>
+      <div class="variants" id="variants">
+        <button class="on" data-v="you">Just me</button>
+        <button data-v="pet">My pet</button>
+        <button data-v="duo">Me + a friend</button>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent"> <span>I confirm this is my own photo (or my pet), or I have permission from the person in it, and they are 18 or older.</span></label>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="runway"></div><div class="lights"></div>
+        <div class="seatrow">
+          <div class="guest"></div><div class="guest"></div>
+          <div class="you"><img id="youimg" alt=""><div class="ph" id="ph">Your seat<br>is waiting</div></div>
+          <div class="guest"></div><div class="guest"></div>
+        </div>
+        <div class="caption">Front Row · Paris</div>
+      </div>
+      <p class="preview-note" id="note">Free preview frame — your video adds the slow push-in, the turn, and the wink.</p>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2 class="sec">How it works</h2>
+    <p class="sec-sub">No app, no editing, no CapCut template hunting.</p>
+    <div class="grid3">
+      <div class="card"><div class="n">STEP 01</div><h3>Upload &amp; preview free</h3><p>We place you in the front-row seat and show you the opening frame before you pay a cent.</p></div>
+      <div class="card"><div class="n">STEP 02</div><h3>We film your moment</h3><p>The camera glides down the runway, finds you in the front row, and you turn to lens with a wink. Original runway beat included — no copyrighted audio.</p></div>
+      <div class="card"><div class="n">STEP 03</div><h3>Post it everywhere</h3><p>A 10-second vertical MP4 sized for TikTok, Reels and Shorts, delivered to your email, usually within minutes.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="sec">Pricing</h2>
+    <p class="sec-sub">One-time payment. No subscription, no credits that expire.</p>
+    <div class="grid3">
+      <div class="card"><h3>Preview</h3><div class="price">$0</div><ul><li>Front-row opening frame</li><li>See yourself in the seat</li><li>No card required</li></ul><a class="cta ghost" href="#top" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'});return false;">Try the preview</a></div>
+      <div class="card pop"><h3>Front Row Video</h3><div class="price">$12.99 <small>/ video</small></div><ul><li>10-second 720p vertical video</li><li>Push-in, turn &amp; wink</li><li>Original runway beat</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#pricing" data-checkout>Make my video</a></div>
+      <div class="card"><h3>Bring Your Crew</h3><div class="price">$24.99 <small>/ 3 videos</small></div><ul><li>Three videos — you, your pet, a friend</li><li>720p, same quality</li><li>Best for posting as a series</li></ul><a class="cta ghost" href="#pricing" data-checkout>Make three</a></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec">Questions</h2>
+    <p class="sec-sub">&nbsp;</p>
+    <details><summary>Can I do my cat or dog?</summary><p>Yes — the pet version is our favourite. A clear photo of your pet sitting or facing the camera works best; they get the same front-row seat and camera moment.</p></details>
+    <details><summary>What photo should I use?</summary><p>One person (or one pet), face clearly visible, decent light, half-body if you have it. Sunglasses and heavy filters make the wink harder to film.</p></details>
+    <details><summary>How long does it take?</summary><p>The preview frame is instant. After checkout, most videos are delivered by email within a few minutes; at busy times it can take up to an hour.</p></details>
+    <details><summary>What if it doesn't look like me?</summary><p>Every paid video includes one free re-make. If the re-make still misses, email us within 7 days for a refund — see the refund policy below.</p></details>
+    <details><summary>Can I use someone else's photo?</summary><p>Only with their permission, and they must be 18 or older. We don't make videos of public figures or anyone without consent.</p></details>
+  </section>
+
+  <footer id="legal">
+    <div class="brand">Front Row <b>AI</b></div>
+    <h4>Terms of service</h4>
+    <p>Front Row AI creates a short AI-generated video from a photo you upload. By uploading, you confirm you own the photo or have permission from every identifiable adult in it. You receive a personal, non-exclusive licence to post your delivered video on your own social accounts. The service is provided as-is; generation results vary with photo quality. Do not upload photos of minors, public figures without consent, or content that infringes anyone's rights — such orders will be refused and refunded.</p>
+    <h4>Privacy</h4>
+    <p>Your uploaded photo is used only to generate your preview and video. Photos and generated files are deleted from our servers within 30 days of delivery. We never sell your data or use your photo to train models. Payments are processed by our payment provider; we never see or store your card number.</p>
+    <h4>Refund policy</h4>
+    <p>Every paid video includes one free re-make if the result doesn't resemble the photo. If the re-make still fails, contact us within 7 days of delivery for a full refund to your original payment method. Refunds are not available for videos that were delivered correctly and simply not posted.</p>
+    <h4>Contact</h4>
+    <p>Questions about an order: email <a href="mailto:seancashdaddy@gmail.com">seancashdaddy@gmail.com</a> and we'll sort it out.</p>
+  </footer>
+</div>
+<script>
+  const drop=document.getElementById('drop'),file=document.getElementById('file'),
+        img=document.getElementById('youimg'),ph=document.getElementById('ph'),
+        note=document.getElementById('note');
+  drop.addEventListener('click',()=>file.click());
+  file.addEventListener('change',()=>{
+    const f=file.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=e=>{img.src=e.target.result;img.style.display='block';ph.style.display='none';
+      note.textContent='That\u2019s your seat. Checkout unlocks the push-in, the turn and the wink.';};
+    r.readAsDataURL(f);
+  });
+  document.getElementById('variants').addEventListener('click',e=>{
+    if(e.target.tagName!=='BUTTON')return;
+    document.querySelectorAll('#variants button').forEach(b=>b.classList.remove('on'));
+    e.target.classList.add('on');
+  });
+  document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',e=>{
+    e.preventDefault();
+    note.textContent='Checkout opens as soon as payment review clears — your preview seat is saved.';
+    note.scrollIntoView({behavior:'smooth',block:'center'});
+  }));
+</script>
+</body>
+</html>
