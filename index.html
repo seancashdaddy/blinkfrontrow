@@ -149,8 +149,8 @@
     <p>Preview is free. One video is US$12.99; three videos are US$24.99. Every purchase is a one-time payment at checkout — no subscription, no recurring billing cycle, no auto-renewal. See the <a href="/terms.html">Terms of Service</a> and <a href="/aup.html">Acceptable Use Policy</a> for full details.</p>
     <h4>Refund policy</h4>
     <p>Every paid video includes one free re-make if the result doesn't resemble the photo. If the re-make still fails, contact us within 7 days of delivery for a full refund to your original payment method. Refunds are not available for videos that were delivered correctly and simply not posted.</p>
-    <h4>Contact</h4>
-    <p>Questions about an order: email <a href="mailto:seancashdaddy@gmail.com">seancashdaddy@gmail.com</a> and we'll sort it out.</p>
+    <h4>Support</h4>
+    <p>Customer support: email <a href="mailto:seancashdaddy@gmail.com">seancashdaddy@gmail.com</a> with questions about an order, a re-make or a refund, and we'll sort it out.</p>
   </footer>
 </div>
 <script>
@@ -170,10 +170,16 @@
     document.querySelectorAll('#variants button').forEach(b=>b.classList.remove('on'));
     e.target.classList.add('on');
   });
+  // Waffo permanent product purchase links (Dashboard -> Products -> Copy Link).
+  // Fill these two, then checkout goes live. success_url returns buyer to success page.
+  const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
   document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();
-    note.textContent='Checkout opens as soon as payment review clears — your preview seat is saved.';
-    note.scrollIntoView({behavior:'smooth',block:'center'});
+    const link=a.textContent.includes('three')?CHECKOUT.crew:CHECKOUT.single;
+    if(!file.files[0]){note.textContent='Add your photo first — then checkout unlocks your video.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    if(!document.getElementById('consent').checked){note.textContent='Please tick the consent box so we can film you.';return;}
+    if(!link){note.textContent='Checkout link is being connected — your preview seat is saved.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    location.href=link+(link.includes('?')?'&':'?')+'success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html');
   }));
 </script>
 </body>

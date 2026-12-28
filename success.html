@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your front-row video is filming — Front Row AI</title>
+<style>body{font-family:Georgia,serif;background:#f6f1e7;color:#191612;text-align:center;padding:64px 20px}video{width:min(340px,90vw);border-radius:20px}.muted{color:#6f675a}</style></head>
+<body><h1>Payment received. Cameras rolling.</h1>
+<p class="muted" id="msg">Your 10-second front-row video is being filmed — usually a few minutes. Keep this page open, or check your email.</p>
+<video id="v" controls playsinline style="display:none"></video>
+<p><a id="dl" style="display:none" download>Download your video</a></p>
+<script>
+const order=new URLSearchParams(location.search).get('order');
+const API=''; // set to Worker URL after deploy, e.g. https://api.blinkfrontrow.com
+async function poll(){
+  if(!order||!API){document.getElementById('msg').textContent='We are filming your video and will email it to you shortly.';return;}
+  try{const r=await fetch(API+'/status?order='+encodeURIComponent(order));const j=await r.json();
+    if(j.status==='done'&&j.videoUrl){const v=document.getElementById('v');v.src=j.videoUrl;v.style.display='block';
+      const d=document.getElementById('dl');d.href=j.videoUrl;d.style.display='inline';
+      document.getElementById('msg').textContent='That is your moment. Post it everywhere.';return;}
+    if(j.status==='failed'){document.getElementById('msg').textContent='Something went wrong filming — email seancashdaddy@gmail.com and we will re-make or refund.';return;}
+  }catch(e){}
+  setTimeout(poll,8000);
+}
+poll();
+</script></body></html>
