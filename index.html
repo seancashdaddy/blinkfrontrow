@@ -48,6 +48,16 @@
   .you .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#d8c9a8;font-size:13px;letter-spacing:.2em;text-transform:uppercase;text-align:center;padding:10px}
   .phone video{width:100%;height:100%;object-fit:cover;display:block}
   .caption{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#f6f1e7;font-size:12px;letter-spacing:.26em;text-transform:uppercase;text-shadow:0 1px 8px #000}
+
+  .compare{--pos:50%;margin:0 auto;width:min(320px,100%);aspect-ratio:9/16;border-radius:30px;position:relative;overflow:hidden;box-shadow:0 24px 50px rgba(25,22,18,.28);touch-action:none;cursor:ew-resize;user-select:none;background:#111}
+  .compare video,.compare .before,.compare .before img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .compare .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0);z-index:2}
+  .compare .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);z-index:3;box-shadow:0 0 12px rgba(0,0,0,.6);pointer-events:none}
+  .compare .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:#191612;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;box-shadow:0 4px 16px rgba(0,0,0,.45)}
+  .compare .tag{position:absolute;top:14px;z-index:4;background:rgba(0,0,0,.55);color:#fff;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;pointer-events:none}
+  .compare .tag.l{left:14px}.compare .tag.r{right:14px}
+  .compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:ew-resize;margin:0}
+  .soundbtn{display:block;margin:12px auto 0;background:none;border:1px solid var(--line,#454e66);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer;color:inherit}
   .preview-note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
   section{padding:52px 0;border-top:1px solid var(--line)}
   h2.sec{font-size:32px;font-weight:400;text-align:center;margin-bottom:8px}
@@ -110,10 +120,15 @@
       </div>
     </div>
     <div>
-      <div class="phone">
-        <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      <div class="compare" aria-label="Drag to compare your photo with the AI video">
+        <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="before"><img src="before.jpg" alt="Original photo"></div>
+        <span class="tag l">Your photo</span><span class="tag r">AI video</span>
+        <div class="handle"><span class="knob">&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare slider">
       </div>
-      <p class="preview-note" id="note">Sample video — tap for sound. Yours adds your face: the slow push-in, the turn, and the wink.</p>
+      <button class="soundbtn" type="button">Tap for sound</button>
+      <p class="preview-note" id="note">Drag the slider — left is the photo, right is the AI video. Yours adds your face: the slow push-in, the turn, and the wink.</p>
     </div>
   </div>
 
@@ -228,6 +243,19 @@
   makeBtn.addEventListener('click',()=>goCheckout('single'));
   crewBtn.addEventListener('click',()=>goCheckout('crew'));
   updateFlow();
+</script>
+
+<script>
+document.querySelectorAll('.compare').forEach(function(c){
+  var range=c.querySelector('input[type=range]'),vid=c.querySelector('video');
+  function set(p){p=Math.max(0,Math.min(100,p));c.style.setProperty('--pos',p+'%');range.value=p;}
+  range.addEventListener('input',function(){set(+range.value);});
+  function move(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
+  c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);move(e);});
+  c.addEventListener('pointermove',function(e){if(e.buttons)move(e);});
+  var btn=c.parentElement.querySelector('.soundbtn');
+  if(btn)btn.addEventListener('click',function(){vid.muted=!vid.muted;btn.textContent=vid.muted?'Tap for sound':'Sound on — tap to mute';if(!vid.muted)vid.play();});
+});
 </script>
 </body>
 </html>
