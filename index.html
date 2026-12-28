@@ -121,7 +121,7 @@
     </div>
     <div>
       <div class="compare" aria-label="Drag to compare your photo with the AI video">
-        <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <video src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
         <div class="before"><img src="before.jpg" alt="Original photo"></div>
         <span class="tag l">Your photo</span><span class="tag r">AI video</span>
         <div class="handle"><span class="knob">&#8596;</span></div>
@@ -253,6 +253,8 @@ document.querySelectorAll('.compare').forEach(function(c){
   function move(e){var r=c.getBoundingClientRect();set((e.clientX-r.left)/r.width*100);}
   c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);move(e);});
   c.addEventListener('pointermove',function(e){if(e.buttons)move(e);});
+  vid.muted=true;var kick=function(){var p=vid.play();if(p&&p.catch)p.catch(function(){});};
+  vid.addEventListener('canplay',kick);document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});kick();
   var btn=c.parentElement.querySelector('.soundbtn');
   if(btn)btn.addEventListener('click',function(){vid.muted=!vid.muted;btn.textContent=vid.muted?'Tap for sound':'Sound on — tap to mute';if(!vid.muted)vid.play();});
 });
