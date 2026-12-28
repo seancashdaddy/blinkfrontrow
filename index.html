@@ -115,7 +115,7 @@
       <div class="nextstep" id="nextstep">
         <h3>2 · Make your video</h3>
         <p id="flowNote">Add a photo, pick who is in it, tick the box — then this button takes you to checkout.</p>
-        <button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button>
+        <input type="email" id="email" placeholder="Email for delivery" autocomplete="email" style="width:100%;padding:13px 16px;margin-top:12px;border:1px solid #cbbfa5;border-radius:999px;font-family:inherit;font-size:15px;background:#fff;color:#191612"><button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button>
         <button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button>
       </div>
     </div>
@@ -226,19 +226,28 @@
   // Waffo permanent product purchase links (Dashboard -> Products -> Copy Link).
   // Fill these two, then checkout goes live. success_url returns buyer to success page.
   const CHECKOUT={single:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_284fiXC4Zj3QCZIfkVD8d8?type=onetime&currency=USD',crew:'https://pancake.waffo.ai/store/front-row-ai-vm20gons/product/PROD_5Ept1JswWeMqCglnCIBYFs?type=onetime&currency=USD'};
-  document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',e=>{
-    e.preventDefault();
-    const link=a.textContent.includes('three')?CHECKOUT.crew:CHECKOUT.single;
-    if(!file.files[0]){note.textContent='Add your photo first — then checkout unlocks your video.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    if(!document.getElementById('consent').checked){note.textContent='Please tick the consent box so we can film you.';return;}
-    if(!link){note.textContent='Checkout link is being connected — your preview seat is saved.';note.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    location.href=link+(link.includes('?')?'&':'?')+'success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html');
-  }));
-  function goCheckout(kind){
+  document.querySelectorAll('[data-checkout]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goCheckout(a.textContent.includes('three')?'crew':'single');}));
+  const API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://127.0.0.1:8787':'https://blinkfrontrow-api.seancashdaddy.workers.dev';
+  async function goCheckout(kind){
     if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(!consent.checked){flowNote.textContent='Tick the consent box first.';consent.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Taking you to secure checkout…';
-    location.href=CHECKOUT[kind]+'&success_url='+encodeURIComponent('https://blinkfrontrow.com/success.html');
+    const email=document.getElementById('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is delivered there and on the next page.';document.getElementById('email').focus();return;}
+    makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Uploading your photo…';
+    try{
+      const fd=new FormData();
+      fd.append('photo',file.files[0]);fd.append('email',email);fd.append('consent','yes');
+      fd.append('template','fashion');fd.append('plan',kind);
+      fd.append('variant',typeof variant!=='undefined'?variant:'you');
+      const r=await fetch(API+'/upload',{method:'POST',body:fd});
+      const j=await r.json().catch(()=>null);
+      if(!r.ok||!j||!j.checkoutUrl)throw new Error((j&&j.error)||('upload_'+r.status));
+      flowNote.textContent='Photo received. Taking you to secure checkout…';
+      location.href=j.checkoutUrl;
+    }catch(e){
+      flowNote.textContent='Upload did not go through — please check your connection and tap again. You have not been charged.';
+      makeBtn.disabled=false;crewBtn.disabled=false;
+    }
   }
   makeBtn.addEventListener('click',()=>goCheckout('single'));
   crewBtn.addEventListener('click',()=>goCheckout('crew'));

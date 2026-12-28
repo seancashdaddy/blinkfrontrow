@@ -1,22 +1,34 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your front-row video is filming — Front Row AI</title>
+<title>Your video is filming — Front Row AI</title>
 <style>body{font-family:Georgia,serif;background:#f6f1e7;color:#191612;text-align:center;padding:64px 20px}video{width:min(340px,90vw);border-radius:20px}.muted{color:#6f675a}</style></head>
-<body><h1>Payment received. Cameras rolling.</h1>
-<p class="muted" id="msg">Your 10-second front-row video is being filmed — usually a few minutes. Keep this page open, or check your email.</p>
+<body><h1 id="h">Payment received. Cameras rolling.</h1>
+<p class="muted" id="msg">Your 9-second video is being filmed — usually a few minutes. Keep this page open; it updates by itself.</p>
 <video id="v" controls playsinline style="display:none"></video>
 <p><a id="dl" style="display:none" download>Download your video</a></p>
+<p class="muted">Questions? Email <a href="mailto:seancashdaddy@gmail.com">seancashdaddy@gmail.com</a> with your order reference.</p>
 <script>
 const order=new URLSearchParams(location.search).get('order');
-const API=''; // set to Worker URL after deploy, e.g. https://api.blinkfrontrow.com
+const API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://127.0.0.1:8787':'https://blinkfrontrow-api.seancashdaddy.workers.dev';
+let tries=0;
 async function poll(){
-  if(!order||!API){document.getElementById('msg').textContent='We are filming your video and will email it to you shortly.';return;}
-  try{const r=await fetch(API+'/status?order='+encodeURIComponent(order));const j=await r.json();
-    if(j.status==='done'&&j.videoUrl){const v=document.getElementById('v');v.src=j.videoUrl;v.style.display='block';
+  const msg=document.getElementById('msg');
+  if(!order){msg.textContent='We are filming your video. If this page does not update, email us and we will send it over.';return;}
+  try{
+    const r=await fetch(API+'/status?order='+encodeURIComponent(order));
+    const j=await r.json();
+    if(j.status==='done'&&j.videoUrl){
+      const v=document.getElementById('v');v.src=j.videoUrl;v.style.display='block';
       const d=document.getElementById('dl');d.href=j.videoUrl;d.style.display='inline';
-      document.getElementById('msg').textContent='That is your moment. Post it everywhere.';return;}
-    if(j.status==='failed'){document.getElementById('msg').textContent='Something went wrong filming — email seancashdaddy@gmail.com and we will re-make or refund.';return;}
-  }catch(e){}
-  setTimeout(poll,8000);
+      document.getElementById('h').textContent='That is your moment.';
+      msg.textContent='Post it everywhere — and switch on the AI disclosure when you do.';
+      return;
+    }
+    if(j.status==='failed'){msg.textContent='Something went wrong filming — email seancashdaddy@gmail.com and we will re-make or refund.';return;}
+    if(j.status==='awaiting_payment'){msg.textContent='Waiting for payment confirmation — this page updates by itself once it lands.';}
+    else if(j.status==='generating'){msg.textContent='Filming now — usually a few minutes. Keep this page open.';}
+  }catch(e){/* transient; keep polling */}
+  if(++tries<225)setTimeout(poll,8000); // ~30 min
+  else msg.textContent='Still filming. Bookmark this page and check back, or email us with your order reference.';
 }
 poll();
 </script></body></html>
