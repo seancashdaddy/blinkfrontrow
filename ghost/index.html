@@ -60,15 +60,15 @@ footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:
 <section id="how"><h2>Second by second</h2><p class="sec-sub">One photo in, one video out. No prompt, no app, no editing.</p><div class="grid3"><div class="card"><div class="n">0–3 S</div><h3>The setup</h3><p>Upload one photo. You gear up in black tactical kit and skull mask, work the steel targets, reload and stare down the camera.</p></div><div class="card"><div class="n">3–6 S</div><h3>The moment</h3><p>The action peaks — this is the frame people replay and share.</p></div><div class="card"><div class="n">6–9 S</div><h3>The reveal</h3><p>Final pose to camera. Ready for TikTok, Reels and Shorts.</p></div></div></section>
 <section id="pricing"><h2>Pricing</h2><p class="sec-sub">One-time payment. No subscription, nothing auto-renews.</p>
 <div class="grid3">
-<div class="card"><h3>Free still</h3><div class="price">$0</div><ul><li>Still frame of both selves</li><li>Check the likeness first</li><li>No card required</li></ul><a class="cta ghost" href="#" id="try">Try it free</a></div>
-<div class="card pop"><h3>Ghost Tactical Video</h3><div class="price">$12.99</div><ul><li>9-second vertical MP4</li><li>Runway music included, no watermark</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#" data-checkout="single">Make my video</a></div>
-<div class="card"><h3>Three Videos</h3><div class="price">$24.99</div><ul><li>Three templates or three people</li><li>Same quality</li><li>Best for a New Year series</li></ul><a class="cta ghost" href="#" data-checkout="crew">Make three</a></div>
+<div class="card"><h3>Free still</h3><div class="price">$0</div><ul><li>Still preview frame</li><li>Check the likeness first</li><li>No card required</li></ul><a class="cta ghost" href="#" id="try">Try it free</a></div>
+<div class="card pop"><h3>Ghost Tactical Video</h3><div class="price">$12.99</div><ul><li>9-second vertical MP4</li><li>No watermark</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#" data-checkout="single">Make my video</a></div>
+<div class="card"><h3>Three Videos</h3><div class="price">$24.99</div><ul><li>Three templates or three people</li><li>Same quality</li><li>Best value per video</li></ul><a class="cta ghost" href="#" data-checkout="crew">Make three</a></div>
 </div></section>
 <section id="faq"><h2>Questions, answered</h2><p class="sec-sub">&nbsp;</p>
 <details><summary>Do I upload more than one photo?</summary><p>No — one clear front-facing photo. Both your 2026 and 2027 selves are made from it.</p></details>
 <details><summary>Can I check before paying?</summary><p>Yes. The still is free and needs no sign-up. Pay only if the face looks like you.</p></details>
 <details><summary>Is there a watermark or caption?</summary><p>No watermark and no burned-in caption — Add your own words in TikTok or Reels.</p></details>
-<details><summary>How long does it take, and what happens to my photo?</summary><p>Most videos arrive by email within minutes. Your photo is used only to make your video and deleted within 30 days. See our <a href="../privacy.html">Privacy Policy</a>.</p></details>
+<details><summary>How long does it take, and what happens to my photo?</summary><p>Your video appears on the download page after checkout, usually within minutes. Your photo is used only to make your video and deleted within 30 days. See our <a href="../privacy.html">Privacy Policy</a>.</p></details>
 <details><summary>What if it doesn't look like me?</summary><p>Every paid video includes one free re-make. If that still misses, email us within 7 days for a refund.</p></details>
 </section>
 <footer><p><a href="../terms.html">Terms</a> · <a href="../privacy.html">Privacy</a> · <a href="../aup.html">Acceptable Use</a> · <a href="../index.html">Front Row template</a></p>
@@ -117,7 +117,7 @@ const API=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'ht
     if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(!consent.checked){flowNote.textContent='Tick the consent box first.';consent.scrollIntoView({behavior:'smooth',block:'center'});return;}
     const email=document.getElementById('email').value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is delivered there and on the next page.';document.getElementById('email').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is ready on the next page.';document.getElementById('email').focus();return;}
     makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Uploading your photo…';
     try{
       const fd=new FormData();
