@@ -99,7 +99,7 @@
   <div class="stage">
     <div class="panel">
       <h2>1 · Add your photo</h2>
-      <p>A clear half-body photo works best. Your photo is only used to make your video and is deleted after delivery.</p>
+      <p>A clear half-body photo works best. Your photo is only used to make your video and is deleted within 30 days.</p>
       <div class="drop" id="drop">
         <strong>Tap to upload a photo</strong>
         <span>JPG, PNG or WebP · one person or one pet</span>
@@ -137,8 +137,8 @@
     <p class="sec-sub">No app, no editing, no CapCut template hunting.</p>
     <div class="grid3">
       <div class="card"><div class="n">STEP 01</div><h3>Upload &amp; preview free</h3><p>We place you in the front-row seat and show you the opening frame before you pay a cent.</p></div>
-      <div class="card"><div class="n">STEP 02</div><h3>We film your moment</h3><p>The camera glides down the runway, finds you in the front row, and you turn to lens with a wink. Runway music included.</p></div>
-      <div class="card"><div class="n">STEP 03</div><h3>Post it everywhere</h3><p>A 9-second vertical MP4 sized for TikTok, Reels and Shorts, delivered to your email, usually within minutes.</p></div>
+      <div class="card"><div class="n">STEP 02</div><h3>We film your moment</h3><p>The camera glides down the runway, finds you in the front row, and you turn to lens with a wink. </p></div>
+      <div class="card"><div class="n">STEP 03</div><h3>Post it everywhere</h3><p>A 9-second vertical MP4 sized for TikTok, Reels and Shorts, ready to download after checkout, usually within minutes.</p></div>
     </div>
   </section>
 
@@ -147,7 +147,7 @@
     <p class="sec-sub">One-time payment. No subscription, no credits that expire.</p>
     <div class="grid3">
       <div class="card"><h3>Preview</h3><div class="price">$0</div><ul><li>Front-row opening frame</li><li>See yourself in the seat</li><li>No card required</li></ul><a class="cta ghost" href="#top" onclick="document.getElementById('drop').scrollIntoView({behavior:'smooth'});return false;">Try the preview</a></div>
-      <div class="card pop"><h3>Front Row Video</h3><div class="price">$12.99 <small>/ video</small></div><ul><li>9-second vertical video</li><li>Push-in, turn &amp; wink</li><li>Runway music included</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#pricing" data-checkout>Make my video</a></div>
+      <div class="card pop"><h3>Front Row Video</h3><div class="price">$12.99 <small>/ video</small></div><ul><li>9-second vertical video</li><li>Push-in, turn &amp; wink</li><li>One free re-make if the face looks off</li></ul><a class="cta" href="#pricing" data-checkout>Make my video</a></div>
       <div class="card"><h3>Bring Your Crew</h3><div class="price">$24.99 <small>/ 3 videos</small></div><ul><li>Three videos — you, your pet, a friend</li><li>Same quality</li><li>Best for posting as a series</li></ul><a class="cta ghost" href="#pricing" data-checkout>Make three</a></div>
     </div>
   </section>
@@ -157,7 +157,7 @@
     <p class="sec-sub">&nbsp;</p>
     <details><summary>Can I do my cat or dog?</summary><p>Yes — the pet version is our favourite. A clear photo of your pet sitting or facing the camera works best; they get the same front-row seat and camera moment.</p></details>
     <details><summary>What photo should I use?</summary><p>One person (or one pet), face clearly visible, decent light, half-body if you have it. Sunglasses and heavy filters make the wink harder to film.</p></details>
-    <details><summary>How long does it take?</summary><p>The preview frame is instant. After checkout, most videos are delivered by email within a few minutes; at busy times it can take up to an hour.</p></details>
+    <details><summary>How long does it take?</summary><p>The preview frame is instant. After checkout, most videos are ready to download within a few minutes; at busy times it can take up to an hour.</p></details>
     <details><summary>What if it doesn't look like me?</summary><p>Every paid video includes one free re-make. If the re-make still misses, email us within 7 days for a refund — see the refund policy below.</p></details>
     <details><summary>Can I use someone else's photo?</summary><p>Only with their permission, and they must be 18 or older. We don't make videos of public figures or anyone without consent.</p></details>
   </section>
@@ -232,7 +232,7 @@
     if(!photoReady){flowNote.textContent='Add your photo first.';drop.scrollIntoView({behavior:'smooth',block:'center'});return;}
     if(!consent.checked){flowNote.textContent='Tick the consent box first.';consent.scrollIntoView({behavior:'smooth',block:'center'});return;}
     const email=document.getElementById('email').value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is delivered there and on the next page.';document.getElementById('email').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){flowNote.textContent='Add your email — your video is ready on the next page.';document.getElementById('email').focus();return;}
     makeBtn.disabled=true;crewBtn.disabled=true;flowNote.textContent='Uploading your photo…';
     try{
       const fd=new FormData();
