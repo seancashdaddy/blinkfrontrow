@@ -35,8 +35,25 @@ footer{padding:40px 0 56px;border-top:1px solid #333a4d;color:#b9b2a2;font-size:
   .compare .tag.l{left:14px}.compare .tag.r{right:14px}
   .compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;z-index:5;cursor:ew-resize;margin:0}
   .soundbtn{display:block;margin:12px auto 0;background:none;border:1px solid var(--line,#454e66);border-radius:999px;padding:7px 16px;font-family:inherit;font-size:13px;cursor:pointer;color:inherit}
+
+  header{flex-wrap:wrap;gap:10px 18px}
+  .tplnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tplnav a{margin:0;padding:7px 13px;border:1px solid var(--line,#3a4157);border-radius:999px;font-size:13px;letter-spacing:.04em}
+  .tplnav a:hover{border-color:#c9a86a;color:#c9a86a}
+  .tplnav a.on{background:#c9a86a;border-color:#c9a86a;color:#191612}
+  .brand a{color:inherit;text-decoration:none}
+  .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.gallery{grid-template-columns:1fr 1fr;gap:10px}}
+  .gcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+  .gcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(25,22,18,.16)}
+  .gcard img{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:#111}
+  .gcard .gb{padding:14px 14px 16px}
+  .gcard h3{font-weight:400;font-size:17px;margin-bottom:4px}
+  .gcard p{color:var(--muted);font-size:13px;line-height:1.45}
+  .gcard .gp{margin-top:9px;font-size:13px;color:#a8843f;letter-spacing:.05em}
 </style></head><body><div class="wrap">
-<header><div class="brand">Front Row <b>AI</b></div><nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav></header>
+<header><div class="brand"><a href="/">Front Row <b>AI</b></a></div><nav class="tplnav" aria-label="Templates"><a href="/">Front Row</a><a href="/handshake/">Handshake</a><a href="/printer/">Printer</a><a href="/ghost/">Ghost</a><a href="/bunny/" class="on" aria-current="page">Laundry</a></nav></header>
 <div class="hero"><div class="kicker">Laundry Room Sing-Along</div>
 <h1>On the washer.<br><em>Sing it loud.</em></h1>
 <p class="sub">Upload one photo. You in a fluffy white fleece suit sit on the washing machine, tumbler in hand, singing along like nobody is watching.</p>

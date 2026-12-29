@@ -81,13 +81,30 @@
   details p{color:var(--muted);margin-top:10px;font-size:15px}
   footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
   footer h4{color:var(--ink);font-weight:400;font-size:16px;margin:22px 0 6px}
+
+  header{flex-wrap:wrap;gap:10px 18px}
+  .tplnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .tplnav a{margin:0;padding:7px 13px;border:1px solid var(--line,#3a4157);border-radius:999px;font-size:13px;letter-spacing:.04em}
+  .tplnav a:hover{border-color:#c9a86a;color:#c9a86a}
+  .tplnav a.on{background:#c9a86a;border-color:#c9a86a;color:#191612}
+  .brand a{color:inherit;text-decoration:none}
+  .gallery{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  @media(max-width:900px){.gallery{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.gallery{grid-template-columns:1fr 1fr;gap:10px}}
+  .gcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+  .gcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(25,22,18,.16)}
+  .gcard img{width:100%;aspect-ratio:9/13;object-fit:cover;display:block;background:#111}
+  .gcard .gb{padding:14px 14px 16px}
+  .gcard h3{font-weight:400;font-size:17px;margin-bottom:4px}
+  .gcard p{color:var(--muted);font-size:13px;line-height:1.45}
+  .gcard .gp{margin-top:9px;font-size:13px;color:#a8843f;letter-spacing:.05em}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand">Front Row <b>AI</b></div>
-    <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+    <div class="brand"><a href="/">Front Row <b>AI</b></a></div>
+    <nav class="tplnav" aria-label="Templates"><a href="/" class="on" aria-current="page">Front Row</a><a href="/handshake/">Handshake</a><a href="/printer/">Printer</a><a href="/ghost/">Ghost</a><a href="/bunny/">Laundry</a></nav>
   </header>
 
   <div class="hero">
@@ -131,6 +148,18 @@
       <p class="preview-note" id="note">Drag the slider — both videos play in sync, frame for frame. Yours adds your face: the slow push-in, the turn, and the wink.</p>
     </div>
   </div>
+
+  <section id="templates">
+    <h2 class="sec">Pick your template</h2>
+    <p class="sec-sub">One photo in, a 9-second vertical video out. Five scenes, same price.</p>
+    <div class="gallery">
+      <a class="gcard" href="/"><img src="sample-poster.jpg" alt="Fashion Show Front Row sample" loading="lazy"><div class="gb"><h3>Fashion Show Front Row</h3><p>Front row seat, camera pushes in, you turn and wink.</p><div class="gp">$12.99 · 3 for $24.99 &rarr;</div></div></a>
+      <a class="gcard" href="/handshake/"><img src="handshake/sample-poster.jpg" alt="2026 vs 2027 Handshake sample" loading="lazy"><div class="gb"><h3>2026 vs 2027 Handshake</h3><p>Thank 2026, shake hands with your 2027 self.</p><div class="gp">$12.99 · 3 for $24.99 &rarr;</div></div></a>
+      <a class="gcard" href="/printer/"><img src="printer/sample-poster.jpg" alt="Human Printer sample" loading="lazy"><div class="gb"><h3>Human Printer</h3><p>Slide in one end, come out printed life-size.</p><div class="gp">$12.99 · 3 for $24.99 &rarr;</div></div></a>
+      <a class="gcard" href="/ghost/"><img src="ghost/sample-poster.jpg" alt="Ghost Tactical sample" loading="lazy"><div class="gb"><h3>Ghost Tactical</h3><p>Range day: every shot rings the steel.</p><div class="gp">$12.99 · 3 for $24.99 &rarr;</div></div></a>
+      <a class="gcard" href="/bunny/"><img src="bunny/sample-poster.jpg" alt="Laundry Sing-Along sample" loading="lazy"><div class="gb"><h3>Laundry Sing-Along</h3><p>On the washing machine, singing to camera.</p><div class="gp">$12.99 · 3 for $24.99 &rarr;</div></div></a>
+    </div>
+  </section>
 
   <section id="how">
     <h2 class="sec">How it works</h2>
