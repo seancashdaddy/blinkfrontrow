@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fashion Show Front Row AI — Put Yourself (or Your Pet) in the Front Row</title>
-<meta name="description" content="Upload one photo and get a 9-second vertical video: seated front row at a fashion show, camera pushes in, you turn and wink. Free preview frame first, pay only if you love it.">
+<title>BlinkFrontRow AI — One Photo, Five AI Video Templates</title>
+<meta name="description" content="Upload one photo and star in a 9-second vertical AI video: fashion show front row, 2026 vs 2027 handshake, human printer, tactical range or laundry sing-along. $12.99, or 3 for $24.99.">
 <style>
   :root{--ivory:#f6f1e7;--ink:#191612;--gold:#c9a86a;--muted:#6f675a;--card:#fffdf8;--line:#e3d9c6}
   *{box-sizing:border-box;margin:0}
@@ -98,22 +98,52 @@
   .gcard h3{font-weight:400;font-size:17px;margin-bottom:4px}
   .gcard p{color:var(--muted);font-size:13px;line-height:1.45}
   .gcard .gp{margin-top:9px;font-size:13px;color:#a8843f;letter-spacing:.05em}
+
+  .logo{display:flex;align-items:center;gap:10px;letter-spacing:.14em;font-size:15px;text-transform:none}
+  .logo b{color:#c9a86a}
+
+  .hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:52px 0 30px}
+  @media(max-width:820px){.hero-split{grid-template-columns:1fr;padding-top:34px}}
+  .hero-split .kicker{margin-bottom:4px}
+  .hero-split h1{font-size:clamp(38px,5.4vw,60px)}
+  .hero-split .sub{margin:0;font-size:17px;max-width:520px}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .hero-cta a{text-decoration:none;border-radius:999px;padding:13px 24px;font-size:15px}
+  .hero-cta .pri{background:var(--ink);color:var(--ivory)}
+  .hero-cta .sec{border:1px solid var(--ink);color:var(--ink)}
+  .hero-price{margin-top:16px;color:var(--muted);font-size:14px}
+  .uploadwrap{max-width:760px;margin:0 auto;padding:8px 0 56px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><a href="/">Front Row <b>AI</b></a></div>
+    <div class="brand"><a href="/" class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#191612"/><path d="M5 17c3.2-5 7-7.5 12-7.5S25.8 12 29 17c-3.2 5-7 7.5-12 7.5S8.2 22 5 17Z" fill="none" stroke="#c9a86a" stroke-width="2"/><circle cx="17" cy="17" r="3.6" fill="#c9a86a"/></svg><span>Blink<b>FrontRow</b> AI</span></a></div>
     <nav class="tplnav" aria-label="Templates"><a href="/" class="on" aria-current="page">Front Row</a><a href="/handshake/">Handshake</a><a href="/printer/">Printer</a><a href="/ghost/">Ghost</a><a href="/bunny/">Laundry</a></nav>
   </header>
 
-  <div class="hero">
-    <div class="kicker">Fashion Show Front Row</div>
-    <h1>Front row. Camera finds you.<br><em>You wink.</em></h1>
-    <p class="sub">Upload one photo — of you, or your cat — and get a 9-second vertical video seated front row at a fashion show. See your free preview frame first. Pay only if you love it.</p>
+  <div class="hero-split">
+    <div>
+      <div class="kicker">Five AI video templates</div>
+      <h1>One photo.<br>Five scenes.<br><em>You steal the show.</em></h1>
+      <p class="sub">Upload one photo and star in a 9-second vertical video — front row at a fashion show, shaking hands with your 2027 self, printed life-size, on the range, or singing in the laundry room.</p>
+      <div class="hero-cta"><a class="pri" href="#templates">Pick your template</a><a class="sec" href="#upload">Make the front-row video</a></div>
+      <p class="hero-price">$12.99 per video · 3 for $24.99 · one-time payment, no subscription</p>
+    </div>
+    <div>
+      <div class="compare" aria-label="Drag to compare your photo with the AI video">
+        <video class="ai-vid" src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+        <div class="before"><video class="before-vid" src="before.mp4" poster="before.jpg" autoplay muted loop playsinline preload="auto" aria-label="Original photo"></video></div>
+        <span class="tag l">Your photo</span><span class="tag r">AI video</span>
+        <div class="handle"><span class="knob">&#8596;</span></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare slider">
+      </div>
+      <button class="soundbtn" type="button">Tap for sound</button>
+      <p class="preview-note" id="note">Drag the slider — both videos play in sync, frame for frame. Yours adds your face: the slow push-in, the turn, and the wink.</p>
+    </div>
   </div>
 
-  <div class="stage">
+  <div class="uploadwrap" id="upload">
     <div class="panel">
       <h2>1 · Add your photo</h2>
       <p>A clear half-body photo works best. Your photo is only used to make your video and is deleted within 30 days.</p>
@@ -135,17 +165,6 @@
         <input type="email" id="email" placeholder="Email for delivery" autocomplete="email" style="width:100%;padding:13px 16px;margin-top:12px;border:1px solid #cbbfa5;border-radius:999px;font-family:inherit;font-size:15px;background:#fff;color:#191612"><button class="makebtn" id="makeBtn" disabled>Make my video — $12.99</button>
         <button class="crewlink" id="crewBtn" disabled>or make 3 videos — $24.99</button>
       </div>
-    </div>
-    <div>
-      <div class="compare" aria-label="Drag to compare your photo with the AI video">
-        <video class="ai-vid" src="sample.mp4" poster="sample-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
-        <div class="before"><video class="before-vid" src="before.mp4" poster="before.jpg" autoplay muted loop playsinline preload="auto" aria-label="Original photo"></video></div>
-        <span class="tag l">Your photo</span><span class="tag r">AI video</span>
-        <div class="handle"><span class="knob">&#8596;</span></div>
-        <input type="range" min="0" max="100" value="50" aria-label="Compare slider">
-      </div>
-      <button class="soundbtn" type="button">Tap for sound</button>
-      <p class="preview-note" id="note">Drag the slider — both videos play in sync, frame for frame. Yours adds your face: the slow push-in, the turn, and the wink.</p>
     </div>
   </div>
 
